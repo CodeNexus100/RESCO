@@ -492,6 +492,10 @@ class MultiSignal(gym.Env):
         info = {
             "environment": self,
         }
+        if "learn_from_filtered_actions" in cfg and cfg.learn_from_filtered_actions:
+            # Optional: the actions actually sent to the signals (after action_filter), for agents that should learn
+            # from the executed action rather than the one they proposed. Absent = upstream behaviour.
+            info["executed_actions"] = dict(act)
 
         if "init_ender" in cfg:
             pending = traci.simulation.getPendingVehicles()

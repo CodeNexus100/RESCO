@@ -50,6 +50,8 @@
             #                  before switch_phase (e.g. a runtime shield); the module must be importable
             #   sumo_extra_args: "<SUMO options>"        appended to every episode's SUMO command; {episode}, {resco_root} and
             #                  {run_path} are substituted (e.g. extra outputs)
+            #   learn_from_filtered_actions: True       IDQN (pfrl DQN) stores the action actually executed (after
+            #                  action_filter) in its replay transitions instead of its own proposal
             step_ratio: 1   # Number of SUMO steps per step (used for sub 1s microsim update scenarios, not used atm)
 
             run_hour: null  # One of [peak, null]  only applies to saltlake, null will run from start_date until episode limit

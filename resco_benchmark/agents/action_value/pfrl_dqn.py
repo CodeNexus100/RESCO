@@ -229,6 +229,11 @@ class DQNAgent(Agent):
             # "info" in this case is actually batch_reset (see SharedAgent)
             self.agent.observe(observation, reward, done, info)
         else:
+            if ("learn_from_filtered_actions" in cfg and cfg.learn_from_filtered_actions
+                    and "executed_actions" in info and self.agent_id in info["executed_actions"]):
+                # Optional: store the action that was executed (an action_filter may have replaced the proposal) in
+                # the replay transition, as agents/action_value/multiheaded_dqn.py does. Absent = upstream behaviour.
+                self.agent.batch_last_action = [int(info["executed_actions"][self.agent_id])]
             self.agent.observe(observation, reward, done, reset=False)
 
         if (

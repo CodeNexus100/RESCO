@@ -60,6 +60,7 @@ config_to_ignore_naming = [
     "torch_threads",
     "action_filter",
     "sumo_extra_args",
+    "learn_from_filtered_actions",
 ]
 
 
