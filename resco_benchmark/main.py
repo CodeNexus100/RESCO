@@ -48,6 +48,17 @@ def main():
         print("Time taken:", time.time() - start)
 
 
+def resolve_mdp_option(module, name):
+    """State or reward function by name. Optional hook: a dotted name "package.module.function" is imported from
+    outside RESCO (e.g. a project package on PYTHONPATH); a plain name is looked up in RESCO's own module (upstream
+    behaviour, unchanged)."""
+    name = str(name)
+    if "." in name:
+        module_name, fn_name = name.rsplit(".", 1)
+        return getattr(importlib.import_module(module_name), fn_name)
+    return getattr(module, name)
+
+
 def seed_everything(seed):
     """Seed Python, numpy and (if installed) torch, and make torch deterministic.
     SUMO is seeded per episode in MultiSignal."""
@@ -86,8 +97,8 @@ def run_trial():
             )
 
     alg = getattr(importlib.import_module("resco_benchmark.agents."+cfg.module), cfg.algorithm)
-    state_fn = getattr(states, cfg.state)
-    reward_fn = getattr(rewards, cfg.reward)
+    state_fn = resolve_mdp_option(states, cfg.state)
+    reward_fn = resolve_mdp_option(rewards, cfg.reward)
 
     if cfg.state == "state_builder":
         cfg.state_builder = StateBuilder(cfg.state_builder)
